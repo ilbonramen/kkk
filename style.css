@@ -1,0 +1,237 @@
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#ffd1dc;
+}
+
+.container{
+    position:relative;
+}
+
+#photo{
+    width:380px;
+    display:block;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+#photo.hideForWarp{
+    visibility:hidden;
+}
+
+#photo.hideForEnding,
+#photoCanvas.hideForEnding{
+    visibility:hidden;
+}
+
+#touchText{
+    margin-top:20px;
+    text-align:center;
+    font-size:28px;
+    font-weight:bold;
+    color:#ff4f8b;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+
+    0%{opacity:1;}
+    50%{opacity:.2;}
+    100%{opacity:1;}
+
+}
+
+.fallingHat{
+    position:fixed;
+    width:150px;
+    left:0;
+    top:0;
+    z-index:9999;
+    pointer-events:none;
+    will-change:transform;
+    opacity:0;
+}
+
+/* STEP 3: 폭죽 / 컨페티 / 파티클 */
+.fireworksLayer{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:10000;
+}
+
+.particle{
+    position:absolute;
+    opacity:0;
+    transform:translate(-50%, -50%);
+    animation-name:particlePop;
+    animation-timing-function:ease-out;
+    animation-fill-mode:forwards;
+}
+
+@keyframes particlePop{
+    0%{
+        opacity:0;
+        transform:translate(-50%, -50%) translateY(20px) scale(0.5);
+    }
+    15%{
+        opacity:1;
+        transform:translate(-50%, -50%) translateY(0) scale(1.1);
+    }
+    80%{
+        opacity:1;
+        transform:translate(-50%, -50%) translateY(-10px) scale(1);
+    }
+    100%{
+        opacity:0;
+        transform:translate(-50%, -50%) translateY(-30px) scale(0.8);
+    }
+}
+
+/* STEP 4: 생일 문구 (사진 위에 페이드인) */
+.birthdayMessage{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+
+    border-radius:20px;
+    pointer-events:none;
+
+    opacity:0;
+    transition:opacity 1s ease;
+
+    color:#fff;
+    text-align:center;
+    text-shadow:0 2px 12px rgba(0,0,0,.55), 0 0 24px rgba(0,0,0,.35);
+}
+
+.birthdayMessage.show{
+    opacity:1;
+}
+
+.bmEmoji{
+    font-size:44px;
+}
+
+.bmLine{
+    font-size:22px;
+    font-weight:700;
+}
+
+.bmName{
+    font-size:28px;
+    font-weight:800;
+    color:#ffe066;
+}
+
+/* STEP 5: 얼굴 변형 (canvas 오버레이) */
+#photoCanvas{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    display:none;
+}
+
+#photoCanvas.show{
+    display:block;
+}
+
+/* STEP 7: 편지 (카드가 펼쳐지며 사진 위에 오버레이) */
+.letterOverlay{
+    position:absolute;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    border-radius:20px;
+    pointer-events:none;
+    z-index:1;
+}
+
+.letterCard{
+    width:86%;
+    max-height:80%;
+    overflow-y:auto;
+    box-sizing:border-box;
+    padding:22px 20px;
+
+    background:linear-gradient(180deg, #fffaf0, #fdf1dc);
+    border-radius:14px;
+    box-shadow:0 14px 36px rgba(0,0,0,.35);
+
+    transform:scaleY(0.05);
+    transform-origin:50% 50%;
+}
+
+.letterText{
+    white-space:pre-line;
+    font-size:15px;
+    line-height:1.75;
+    color:#6b4a30;
+    text-align:left;
+
+    opacity:0;
+    transition:opacity .8s ease;
+}
+
+.letterText.show{
+    opacity:1;
+}
+
+/* STEP 8: 종료 (편지/사진 사라지고 마지막 메시지만 표시, 클릭 시 전체 재생성) */
+.endingOverlay{
+    position:absolute;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:20px;
+    background:#ffd1dc;
+    z-index:2;
+}
+
+.endingMessage{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    text-align:center;
+    color:#ff4f8b;
+
+    opacity:0;
+    transition:opacity 1s ease;
+}
+
+.endingMessage.show{
+    opacity:1;
+}
+
+.endLine{
+    font-size:26px;
+    font-weight:800;
+}
+
+.endName{
+    margin-top:6px;
+    font-size:22px;
+    font-weight:700;
+    color:#ff8fb3;
+}

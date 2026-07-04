@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <img id="photo" src="assets/photo.jpg" alt="photo" data-head-x="50" data-head-y="18">
+    <canvas id="photoCanvas"></canvas>
+
+    <div id="birthdayMessage" class="birthdayMessage">
+        <div class="bmEmoji">🎉</div>
+        <div class="bmLine">생일 축하해요</div>
+        <div class="bmName">대은정</div>
+    </div>
+
+    <p id="touchText">
+        👇 화면을 터치하세요 👇
+    </p>
+
+    <div id="letterOverlay" class="letterOverlay">
+        <div id="letterCard" class="letterCard">
+            <div id="letterText" class="letterText"></div>
+        </div>
+    </div>
+
+    <div id="endingOverlay" class="endingOverlay">
+        <div id="endingMessage" class="endingMessage">
+            <div class="endLine">햅비 벌스데이~</div>
+            <div class="endLine">보답하세요</div>
+            <div class="endName">최김민수</div>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
